@@ -236,7 +236,7 @@
         <button id="tabStatusBtn" type="button" class="rounded-xl px-3 py-2 text-xs font-bold transition sm:text-sm text-ink-800 hover:bg-vellum-200/70 border border-vellum-300">
           التأهل والدفع
         </button>
-        <button id="tabAdminBtn" type="button" class="rounded-xl px-3 py-2 text-xs font-bold transition sm:text-sm text-ink-800 hover:bg-vellum-200/70 border border-vellum-300">
+        <button id="tabAdminBtn" type="button" class="hidden rounded-xl px-3 py-2 text-xs font-bold transition sm:text-sm text-ink-800 hover:bg-vellum-200/70 border border-vellum-300">
           لوحة الإدارة
         </button>
       </nav>
@@ -650,15 +650,33 @@
           </div>
         </div>
 
-        <div class="no-print flex flex-wrap items-center justify-center gap-3 pt-2">
-          <button id="goToStatusBtn" type="button" class="rounded-xl bg-oasis-green px-5 py-2.5 text-sm font-bold text-white hover:brightness-110">
+        <div id="whatsappGroupBox" class="no-print mx-auto max-w-md rounded-2xl border border-oasis-green/40 bg-oasis-green/10 p-4 text-center space-y-3">
+          <div class="space-y-1">
+            <p class="text-sm font-extrabold text-oasis-green">انضم إلى مجموعة واتساب المشاركين</p>
+            <p class="text-xs text-ink-800/80">مجموعة خاصة بالمتقدمين المسجلين لمتابعة التحديثات وإعلان النتائج.</p>
+          </div>
+          <a
+            id="joinWhatsappGroupBtn"
+            href="https://chat.whatsapp.com/EbAdZFozsCZAbiHVEf8MSp?s=cl&p=a&iam=2"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-oasis-green px-5 py-3 text-sm font-extrabold text-white shadow-md transition hover:brightness-110"
+          >
+            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.125 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.328-1.766-.641-3.094-1.344-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.609-.391.813-.391h.594c.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.531-.156.188-.328.406-.469.547-.156.156-.313.328-.141.641.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.438 1.5.313.156.5.125.688-.078.188-.203.797-.922 1.016-1.234.219-.313.422-.266.719-.156.297.109 1.875.891 2.203 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z"/></svg>
+            <span>دخول مجموعة الواتساب الآن</span>
+          </a>
+        </div>
+
+        <p id="registrationLockedNotice" class="no-print text-xs font-semibold text-ink-700/80">
+          تم قفل استمارة التسجيل لهذا الجهاز لتفادي تكرار الإدخال.
+        </p>
+
+        <div class="no-print flex flex-wrap items-center justify-center gap-3 pt-1">
+          <button id="goToStatusBtn" type="button" class="rounded-xl bg-ink-900 px-5 py-2.5 text-sm font-bold text-gold-300 hover:bg-ink-800">
             صفحة متابعة التأهل
           </button>
           <button id="printTicketBtn" type="button" class="rounded-xl border border-gold-400/50 bg-white px-5 py-2.5 text-sm font-bold text-ink-800 hover:bg-vellum-100">
             طباعة الإشعار
-          </button>
-          <button id="newRegistrationBtn" type="button" class="rounded-xl bg-ink-900 px-5 py-2.5 text-sm font-bold text-gold-300 hover:bg-ink-800">
-            تقديم مشارك آخر
           </button>
         </div>
       </div>
@@ -738,6 +756,9 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
+            <button id="copyGroupLinkAdminBtn" type="button" class="rounded-xl border border-oasis-green/45 bg-oasis-green/10 px-3 py-1.5 text-xs font-bold text-oasis-green hover:bg-oasis-green hover:text-white">
+              نسخ رابط مجموعة الواتساب
+            </button>
             <button id="toggleSoundBtn" type="button" class="rounded-xl border border-gold-400/40 bg-white px-3 py-1.5 text-xs font-bold text-ink-800 hover:bg-vellum-100">
               تنبيه الصوت: مفعّل
             </button>
@@ -1326,7 +1347,26 @@
       detailModal.classList.remove('hidden');
     }
 
-    secretHeaderSeal.addEventListener('click', openSecretTreasureModal);
+    let adminTapCount = 0;
+    let adminTapTimer = null;
+    secretHeaderSeal.addEventListener('click', () => {
+      adminTapCount += 1;
+      if (adminTapTimer) clearTimeout(adminTapTimer);
+      adminTapTimer = setTimeout(() => {
+        adminTapCount = 0;
+      }, 2500);
+
+      if (adminTapCount >= 5) {
+        adminTapCount = 0;
+        clearTimeout(adminTapTimer);
+        detailModal.classList.add('hidden');
+        switchTab('admin');
+        playChime(740, 980);
+        showToast('تم فتح بوابة الإدارة');
+      } else {
+        openSecretTreasureModal();
+      }
+    });
     secretAstrolabeBtn.addEventListener('click', openSecretTreasureModal);
     secretFooterDot.addEventListener('click', openSecretTreasureModal);
 
@@ -1378,7 +1418,6 @@
     const ticketCollege = document.getElementById('ticketCollege');
     const goToStatusBtn = document.getElementById('goToStatusBtn');
     const printTicketBtn = document.getElementById('printTicketBtn');
-    const newRegistrationBtn = document.getElementById('newRegistrationBtn');
 
     const statusLookupForm = document.getElementById('statusLookupForm');
     const lookupInput = document.getElementById('lookupInput');
@@ -1458,6 +1497,8 @@
       toggleSoundBtn.textContent = soundEnabled ? 'تنبيه الصوت: مفعّل' : 'تنبيه الصوت: صامت';
     });
 
+    let isAdminAuthenticated = false;
+
     function switchTab(tab) {
       registerView.classList.add('hidden');
       statusView.classList.add('hidden');
@@ -1466,7 +1507,7 @@
       const active = 'rounded-xl px-3 py-2 text-xs font-bold transition sm:text-sm bg-ink-900 text-gold-300 border border-gold-400/60 shadow-sm';
       tabRegisterBtn.className = inactive;
       tabStatusBtn.className = inactive;
-      tabAdminBtn.className = inactive;
+      tabAdminBtn.className = isAdminAuthenticated ? inactive : 'hidden ' + inactive;
 
       if (tab === 'register') {
         registerView.classList.remove('hidden');
@@ -1476,7 +1517,11 @@
         tabStatusBtn.className = active;
       } else {
         adminView.classList.remove('hidden');
-        tabAdminBtn.className = active;
+        if (isAdminAuthenticated) {
+          tabAdminBtn.className = active;
+        } else {
+          tabAdminBtn.className = 'hidden ' + inactive;
+        }
         renderShareQr(formUrlInput.value);
       }
     }
@@ -1566,8 +1611,51 @@
       } catch (e) {}
     }
 
+    const WHATSAPP_GROUP_LINK = 'https://chat.whatsapp.com/EbAdZFozsCZAbiHVEf8MSp?s=cl&p=a&iam=2';
+    const REG_LOCK_KEY = 'souq_ukaz_submitted_lock_v1';
+    let isSubmittingReg = false;
+
+    function getSubmittedLock() {
+      try {
+        const raw = localStorage.getItem(REG_LOCK_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function setSubmittedLock(data) {
+      try {
+        localStorage.setItem(REG_LOCK_KEY, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    function showLockedConfirmation(data, toastMsg) {
+      ticketId.textContent = data.regCode || '';
+      ticketName.textContent = data.name || '';
+      ticketCollege.textContent = data.college || '';
+      if (data.regCode) lookupInput.value = data.regCode;
+
+      submitRegBtn.disabled = true;
+      submitRegBtn.textContent = 'تم التسجيل وقفل الاستمارة';
+      form.classList.add('hidden');
+      confirmationCard.classList.remove('hidden');
+      if (toastMsg) showToast(toastMsg);
+    }
+
+    const existingDeviceLock = getSubmittedLock();
+    if (existingDeviceLock) {
+      showLockedConfirmation(existingDeviceLock);
+    }
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (isSubmittingReg || getSubmittedLock()) {
+        const locked = getSubmittedLock();
+        if (locked) showLockedConfirmation(locked, 'تم تسجيلك مسبقاً وقفل الاستمارة');
+        return;
+      }
+
       let valid = true;
 
       const nameVal = participantName.value.trim();
@@ -1587,27 +1675,54 @@
         return;
       }
 
+      isSubmittingReg = true;
       submitRegBtn.disabled = true;
       submitRegBtn.textContent = 'جارٍ إرسال القصيدة...';
 
-      const regCode = 'UKZ-' + Math.floor(1000 + Math.random() * 9000);
-      const record = {
-        regCode,
-        name: nameVal,
-        phone: phoneVal,
-        age: ageVal,
-        college: collegeVal,
-        poemText: poemVal,
-        poemImageDataUrl: poemImageDataUrl || '',
-        selectionStatus: 'under_review',
-        paymentStatus: 'not_required_yet',
-        fee: 50,
-        screenshotDataUrl: '',
-        createdAtMs: Date.now(),
-        submittedAt: new Date().toLocaleString('ar-IN')
-      };
-
       try {
+        // Check for duplicate phone registration to prevent multiple entries
+        let duplicateRecord = null;
+        if (isFirebaseConfigured && db) {
+          const snap = await getDocs(collection(db, 'registrations'));
+          snap.forEach((d) => {
+            const data = d.data();
+            if ((data.phone || '').replace(/\s+/g, '') === phoneVal) {
+              duplicateRecord = { id: d.id, ...data };
+            }
+          });
+        } else {
+          duplicateRecord = getLocalRegistrations().find(r => (r.phone || '').replace(/\s+/g, '') === phoneVal) || null;
+        }
+
+        if (duplicateRecord) {
+          setSubmittedLock({
+            regCode: duplicateRecord.regCode,
+            name: duplicateRecord.name,
+            college: duplicateRecord.college,
+            phone: duplicateRecord.phone,
+            submittedAt: duplicateRecord.submittedAt
+          });
+          showLockedConfirmation(duplicateRecord, 'هذا الرقم مسجل مسبقاً — تم عرض بطاقة نجاحك');
+          return;
+        }
+
+        const regCode = 'UKZ-' + Math.floor(1000 + Math.random() * 9000);
+        const record = {
+          regCode,
+          name: nameVal,
+          phone: phoneVal,
+          age: ageVal,
+          college: collegeVal,
+          poemText: poemVal,
+          poemImageDataUrl: poemImageDataUrl || '',
+          selectionStatus: 'under_review',
+          paymentStatus: 'not_required_yet',
+          fee: 50,
+          screenshotDataUrl: '',
+          createdAtMs: Date.now(),
+          submittedAt: new Date().toLocaleString('ar-IN')
+        };
+
         if (isFirebaseConfigured && db) {
           await addDoc(collection(db, 'registrations'), record);
         } else {
@@ -1615,20 +1730,22 @@
           saveLocalRegistration(record);
         }
 
-        ticketId.textContent = regCode;
-        ticketName.textContent = nameVal;
-        ticketCollege.textContent = collegeVal;
-        lookupInput.value = regCode;
-
-        form.classList.add('hidden');
-        confirmationCard.classList.remove('hidden');
-        showToast('تم إرسال قصيدتك بنجاح');
+        setSubmittedLock({
+          regCode,
+          name: nameVal,
+          college: collegeVal,
+          phone: phoneVal,
+          submittedAt: record.submittedAt
+        });
+        showLockedConfirmation(record, 'تم إرسال قصيدتك بنجاح وقفل التسجيل');
+        playChime(660, 920);
       } catch (err) {
         console.error(err);
         showToast('حدث خطأ أثناء الإرسال، تأكد من إعدادات Firebase');
-      } finally {
         submitRegBtn.disabled = false;
         submitRegBtn.textContent = 'إرسال القصيدة للمراجعة';
+      } finally {
+        isSubmittingReg = false;
       }
     });
 
@@ -1638,15 +1755,6 @@
     });
 
     printTicketBtn.addEventListener('click', () => window.print());
-
-    newRegistrationBtn.addEventListener('click', () => {
-      form.reset();
-      poemImageDataUrl = null;
-      poemPreviewContainer.classList.add('hidden');
-      poemUploadPrompt.classList.remove('hidden');
-      confirmationCard.classList.add('hidden');
-      form.classList.remove('hidden');
-    });
 
     function escapeHtml(str) {
       return String(str || '')
@@ -1879,12 +1987,16 @@
     }
 
     function showLogin() {
+      isAdminAuthenticated = false;
+      tabAdminBtn.classList.add('hidden');
       adminLoginCard.classList.remove('hidden');
       adminDashboard.classList.add('hidden');
       if (unsubscribeSnapshot) { unsubscribeSnapshot(); unsubscribeSnapshot = null; }
     }
 
     function showDashboard(emailLabel) {
+      isAdminAuthenticated = true;
+      tabAdminBtn.classList.remove('hidden');
       adminLoginCard.classList.add('hidden');
       adminDashboard.classList.remove('hidden');
       adminUserLabel.textContent = emailLabel;
@@ -2002,6 +2114,9 @@
         const waMsg = encodeURIComponent(
           `السلام عليكم ${item.name}،\nمبارك! تم اختيارك ضمن الثلاثين متأهلاً في مسابقة *سوق عكاظ* بجامعة دار الهدى الإسلامية.\nرقم طلبك: ${item.regCode}\nيرجى فتح الرابط التالي لعرض بطاقة التأهل ودفع رسوم النهائي (₹50):\nhttps://alarabi-ashen.vercel.app/#status`
         );
+        const groupWaMsg = encodeURIComponent(
+          `السلام عليكم ${item.name}،\nشكراً لتسجيلك في مسابقة *سوق عكاظ* بجامعة دار الهدى الإسلامية.\nرقم طلبك: ${item.regCode}\nيرجى الانضمام إلى مجموعة واتساب المشاركين الرسمية عبر الرابط التالي:\n${WHATSAPP_GROUP_LINK}`
+        );
 
         return `
           <div class="manuscript-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
@@ -2026,6 +2141,8 @@
                 ? `<button type="button" data-action="select" data-id="${escapeHtml(item.id)}" class="rounded-xl bg-oasis-green px-3 py-1.5 text-xs font-bold text-white hover:brightness-110">اختيار ضمن الـ 30</button>`
                 : `<button type="button" data-action="unselect" data-id="${escapeHtml(item.id)}" class="rounded-xl border border-vellum-300 bg-white px-3 py-1.5 text-xs font-bold text-ink-700 hover:bg-vellum-100">إلغاء التأهل</button>`
               }
+              <a href="https://wa.me/${waPhone}?text=${groupWaMsg}" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-oasis-green/45 bg-oasis-green/10 px-3 py-1.5 text-xs font-bold text-oasis-green hover:bg-oasis-green hover:text-white">مشاركة رابط المجموعة (واتساب)</a>
+              <button type="button" data-action="copyGroupLink" data-id="${escapeHtml(item.id)}" class="rounded-xl border border-gold-400/50 bg-white px-3 py-1.5 text-xs font-bold text-ink-800 hover:bg-vellum-100">نسخ رابط المجموعة</button>
               ${isSel ? `<a href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" rel="noopener" class="rounded-xl border border-oasis-green/40 bg-oasis-green/10 px-3 py-1.5 text-xs font-bold text-oasis-green hover:bg-oasis-green hover:text-white">إرسال إشعار واتساب</a>` : ''}
               ${item.screenshotDataUrl ? `<button type="button" data-action="viewReceipt" data-id="${escapeHtml(item.id)}" class="rounded-xl border border-gold-400/50 bg-gold-500/15 px-3 py-1.5 text-xs font-bold text-ink-900 hover:bg-gold-400">عرض الإيصال</button>` : ''}
               ${item.paymentStatus === 'pending_verification' ? `<button type="button" data-action="confirmPay" data-id="${escapeHtml(item.id)}" class="rounded-xl bg-ink-900 px-3 py-1.5 text-xs font-bold text-gold-300 hover:bg-ink-800">تأكيد الدفع ₹50</button>` : ''}
@@ -2053,6 +2170,12 @@
           ${item.poemImageDataUrl ? `<img src="${item.poemImageDataUrl}" alt="صورة القصيدة" class="mx-auto max-h-[55vh] rounded-xl border border-gold-400/40 object-contain" />` : ''}
         `;
         detailModal.classList.remove('hidden');
+        return;
+      }
+
+      if (action === 'copyGroupLink') {
+        const inviteMsg = `السلام عليكم ${item.name}،\nشكراً لتسجيلك في مسابقة *سوق عكاظ* بجامعة دار الهدى الإسلامية.\nرقم طلبك: ${item.regCode}\nيرجى الانضمام إلى مجموعة واتساب المشاركين الرسمية عبر الرابط التالي:\n${WHATSAPP_GROUP_LINK}`;
+        copyText(inviteMsg, 'رسالة رابط المجموعة');
         return;
       }
 
@@ -2086,6 +2209,11 @@
       if (e.target === detailModal) detailModal.classList.add('hidden');
     });
 
+    const copyGroupLinkAdminBtn = document.getElementById('copyGroupLinkAdminBtn');
+    if (copyGroupLinkAdminBtn) {
+      copyGroupLinkAdminBtn.addEventListener('click', () => copyText(WHATSAPP_GROUP_LINK, 'رابط مجموعة الواتساب'));
+    }
+
     exportCsvBtn.addEventListener('click', () => {
       if (!allRegistrations.length) { showToast('لا توجد بيانات للتصدير'); return; }
       const header = ['RegCode', 'Name', 'Phone', 'Age', 'College', 'SelectionStatus', 'PaymentStatus', 'SubmittedAt'];
@@ -2118,8 +2246,7 @@
     });
 
     window.addEventListener('load', () => {
-      if (window.location.hash === '#admin') switchTab('admin');
-      else if (window.location.hash === '#status') switchTab('status');
+      if (window.location.hash === '#status') switchTab('status');
     });
 
     // =========================================================================
