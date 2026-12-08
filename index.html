@@ -206,6 +206,8 @@
       body { background: #FFFFFF !important; }
       .no-print { display: none !important; }
       .print-card { border: 2px solid #7D5A1B !important; box-shadow: none !important; }
+      body.printing-admin-pdf > *:not(#adminPdfPrintSheet) { display: none !important; }
+      body.printing-admin-pdf #adminPdfPrintSheet { display: block !important; }
     }
   </style>
 </head>
@@ -762,6 +764,9 @@
             <button id="toggleSoundBtn" type="button" class="rounded-xl border border-gold-400/40 bg-white px-3 py-1.5 text-xs font-bold text-ink-800 hover:bg-vellum-100">
               تنبيه الصوت: مفعّل
             </button>
+            <button id="exportPdfBtn" type="button" class="rounded-xl bg-ink-900 px-3.5 py-1.5 text-xs font-bold text-gold-300 hover:bg-ink-800">
+              تصدير PDF
+            </button>
             <button id="exportCsvBtn" type="button" class="rounded-xl bg-oasis-green px-3.5 py-1.5 text-xs font-bold text-white hover:brightness-110">
               تصدير CSV
             </button>
@@ -1180,6 +1185,9 @@
       </div>
     </div>
   </div>
+
+  <!-- Printable Admin Full-Details PDF Sheet -->
+  <section id="adminPdfPrintSheet" class="hidden p-6 text-ink-900" dir="rtl"></section>
 
   <!-- Toast Notification -->
   <div id="toast" class="no-print pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-xl border border-gold-400/50 bg-ink-900 px-4 py-2.5 text-xs font-bold text-gold-300 opacity-0 shadow-2xl transition-all duration-200">
@@ -2212,6 +2220,109 @@
     const copyGroupLinkAdminBtn = document.getElementById('copyGroupLinkAdminBtn');
     if (copyGroupLinkAdminBtn) {
       copyGroupLinkAdminBtn.addEventListener('click', () => copyText(WHATSAPP_GROUP_LINK, 'رابط مجموعة الواتساب'));
+    }
+
+    const exportPdfBtn = document.getElementById('exportPdfBtn');
+    const adminPdfPrintSheet = document.getElementById('adminPdfPrintSheet');
+
+    if (exportPdfBtn && adminPdfPrintSheet) {
+      window.addEventListener('afterprint', () => {
+        document.body.classList.remove('printing-admin-pdf');
+      });
+
+      exportPdfBtn.addEventListener('click', () => {
+        if (!allRegistrations.length) {
+          showToast('لا توجد بيانات للتصدير');
+          return;
+        }
+
+        const qText = searchInput.value.trim().toLowerCase();
+        const rowsData = allRegistrations.filter(r => {
+          let matchesFilter = true;
+          if (currentFilter === 'under_review') matchesFilter = r.selectionStatus === 'under_review';
+          else if (currentFilter === 'selected') matchesFilter = r.selectionStatus === 'selected';
+          else if (currentFilter === 'pending_verification') matchesFilter = r.paymentStatus === 'pending_verification';
+          else if (currentFilter === 'paid_confirmed') matchesFilter = r.paymentStatus === 'paid_confirmed';
+
+          const matchesQuery = !qText ||
+            (r.name || '').toLowerCase().includes(qText) ||
+            (r.college || '').toLowerCase().includes(qText) ||
+            (r.phone || '').toLowerCase().includes(qText) ||
+            (r.regCode || '').toLowerCase().includes(qText);
+          return matchesFilter && matchesQuery;
+        });
+
+        if (!rowsData.length) {
+          showToast('لا توجد طلبات مطابقة للتصدير');
+          return;
+        }
+
+        const filterLabels = {
+          all: 'جميع المسجلين',
+          under_review: 'قيد المراجعة',
+          selected: 'المتأهلون (30)',
+          pending_verification: 'إيصالات بانتظار التأكيد',
+          paid_confirmed: 'المؤكدون نهائياً'
+        };
+
+        const rowsHtml = rowsData.map((r, idx) => {
+          const selText = r.selectionStatus === 'selected' ? 'متأهل' : 'قيد المراجعة';
+          let payText = '—';
+          if (r.paymentStatus === 'paid_confirmed') payText = 'مدفوع ومؤكد';
+          else if (r.paymentStatus === 'pending_verification') payText = 'بانتظار التأكيد';
+          else if (r.selectionStatus === 'selected') payText = 'بانتظار الدفع';
+
+          return `
+            <tr class="border-b border-gray-300 text-xs">
+              <td class="px-2 py-2 text-center font-mono">${idx + 1}</td>
+              <td class="px-2 py-2 font-mono font-bold" dir="ltr">${escapeHtml(r.regCode)}</td>
+              <td class="px-2 py-2 font-bold">${escapeHtml(r.name)}</td>
+              <td class="px-2 py-2">${escapeHtml(r.college)}</td>
+              <td class="px-2 py-2 font-mono" dir="ltr">${escapeHtml(r.phone)}</td>
+              <td class="px-2 py-2 text-center font-mono">${escapeHtml(r.age)}</td>
+              <td class="px-2 py-2">${selText} • ${payText}</td>
+              <td class="px-2 py-2 text-[11px]">${escapeHtml(r.submittedAt)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        adminPdfPrintSheet.innerHTML = `
+          <div class="space-y-4">
+            <div class="border-b-2 border-ink-900 pb-3 flex items-center justify-between">
+              <div>
+                <h1 class="font-ruqaa text-2xl font-bold text-ink-900">سوق عكاظ — كشف بيانات المشاركين</h1>
+                <p class="text-xs text-ink-700">جامعة دار الهدى الإسلامية بتشماد • قسم اللغة العربية وآدابها</p>
+              </div>
+              <div class="text-left text-xs text-ink-800 space-y-0.5">
+                <p><strong>التصنيف:</strong> ${escapeHtml(filterLabels[currentFilter] || 'الكل')}</p>
+                <p><strong>العدد:</strong> ${rowsData.length} مشارك</p>
+                <p><strong>التاريخ:</strong> ${escapeHtml(new Date().toLocaleString('ar-IN'))}</p>
+              </div>
+            </div>
+            <table class="w-full border-collapse border border-gray-300 text-right">
+              <thead>
+                <tr class="bg-gray-100 border-b-2 border-ink-900 text-xs font-bold">
+                  <th class="px-2 py-2 text-center">#</th>
+                  <th class="px-2 py-2">رقم الطلب</th>
+                  <th class="px-2 py-2">الاسم</th>
+                  <th class="px-2 py-2">الكلية</th>
+                  <th class="px-2 py-2">رقم الهاتف</th>
+                  <th class="px-2 py-2 text-center">العمر</th>
+                  <th class="px-2 py-2">الحالة</th>
+                  <th class="px-2 py-2">وقت التسجيل</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        `;
+
+        document.body.classList.add('printing-admin-pdf');
+        window.print();
+        setTimeout(() => {
+          document.body.classList.remove('printing-admin-pdf');
+        }, 1000);
+      });
     }
 
     exportCsvBtn.addEventListener('click', () => {
