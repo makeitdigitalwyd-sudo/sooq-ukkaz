@@ -268,9 +268,14 @@
             </div>
 
             <div class="mt-6 text-center max-w-2xl mx-auto">
-              <span class="inline-flex items-center gap-1.5 rounded-full border border-gold-400/60 bg-ink-900 px-4 py-1 text-xs font-bold text-gold-300 shadow-sm">
-                اليوم العالمي للغة العربية • ١٨ ديسمبر
-              </span>
+              <div class="flex flex-wrap items-center justify-center gap-2">
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-gold-400/60 bg-ink-900 px-4 py-1 text-xs font-bold text-gold-300 shadow-sm">
+                  اليوم العالمي للغة العربية • ١٨ ديسمبر
+                </span>
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-oasis-crimson/40 bg-oasis-crimson/10 px-3.5 py-1 text-xs font-bold text-oasis-crimson">
+                  ● تم إغلاق باب التسجيل
+                </span>
+              </div>
 
               <h1 class="mt-4 font-ruqaa text-5xl font-bold leading-tight gold-foil sm:text-6xl">
                 بوابة سوق عكاظ
@@ -279,7 +284,7 @@
                 مسابقة قرض الأشعار ارتجالياً
               </p>
               <p class="mt-2.5 text-xs leading-relaxed text-ink-900/75 sm:text-sm">
-                مسابقة دولية لاكتشاف عشاق الشعر العربي. قدّم قصيدتك مجاناً الآن — تُختار <strong>30 قصيدة</strong> للنهائي يوم ٢٠ ديسمبر ٢٠٢٦.
+                مسابقة دولية لاكتشاف عشاق الشعر العربي. <strong class="text-oasis-crimson">أُغلق باب التسجيل</strong> للمرحلة الأولى — يمكن للمتقدمين متابعة حالة التأهل عبر تبويب <strong>«التأهل والدفع»</strong>.
               </p>
             </div>
 
@@ -378,7 +383,7 @@
         <div id="rulesPanel" class="hidden manuscript-card rounded-2xl p-5 text-xs sm:text-sm text-ink-900/85 space-y-2.5 leading-relaxed">
           <p>• تعقد المسابقة لطلبة الكليات الإسلامية من الهند وخارجها.</p>
           <p>• يجب أن يكون عمر المشارك بين <strong>15 و 25 سنة</strong>.</p>
-          <p>• يرجى إرفاق عشرة سطور عن الموضوع المعنون <strong>«على أنقاض العدالة»</strong> قبل الساعة 10 مساءً يوم 30 نوفمبر 2026.</p>
+          <p>• يرجى إرفاق عشرة سطور عن الموضوع المعنون <strong>«على أنقاض العدالة»</strong> قبل الساعة 10 مساءً يوم 30 نوفمبر 2026. <span class="font-bold text-oasis-crimson">(تم إغلاق باب التسجيل)</span></p>
           <p>• سيتم إعلان <strong>30 متأهلاً</strong> للجولة النهائية في 5 ديسمبر، وعند التأهل تُدفع رسوم النهائي (50 روبية) عبر تبويب <strong>«التأهل والدفع»</strong>.</p>
           <p>• تعقد الجولة النهائية في <strong>20 ديسمبر 2026</strong> في حرم جامعة دار الهدى الإسلامية بتشماد.</p>
         </div>
@@ -519,8 +524,31 @@
         </div>
       </div>
 
-      <!-- Stage 1 Form -->
-      <form id="registrationForm" novalidate class="manuscript-card rounded-3xl p-5 sm:p-8 space-y-6">
+      <!-- Stage 1 Registration Closed Notice -->
+      <div id="registrationClosedCard" class="manuscript-card rounded-3xl p-6 sm:p-10 text-center space-y-5">
+        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-oasis-crimson/35 bg-oasis-crimson/10 text-oasis-crimson">
+          <svg class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+        <div class="space-y-2 max-w-xl mx-auto">
+          <span class="inline-block rounded-full border border-oasis-crimson/40 bg-oasis-crimson/10 px-3.5 py-1 text-xs font-bold text-oasis-crimson">
+            التسجيل مغلق
+          </span>
+          <h2 class="font-ruqaa text-2xl font-bold text-ink-900 sm:text-3xl">تم إغلاق باب التسجيل في المرحلة الأولى</h2>
+          <p class="text-xs sm:text-sm leading-relaxed text-ink-800/85">
+            نعتذر، لقد انتهت فترة استقبال القصائد للمرحلة الأولى من مسابقة سوق عكاظ. يمكن للمشاركين المسجلين متابعة حالة التأهل وسداد رسوم النهائي عند الإعلان عن المتأهلين عبر تبويب <strong>«التأهل والدفع»</strong>.
+          </p>
+        </div>
+        <div class="pt-1">
+          <button id="closedGoToStatusBtn" type="button" class="inline-flex items-center justify-center gap-2 rounded-xl border border-gold-400/60 bg-ink-900 px-6 py-3 text-sm font-bold text-gold-300 shadow-md transition hover:bg-ink-800">
+            <span>متابعة حالة التأهل والدفع</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Stage 1 Form (Closed) -->
+      <form id="registrationForm" novalidate class="hidden manuscript-card rounded-3xl p-5 sm:p-8 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gold-400/30 pb-4">
           <div>
             <h2 class="font-ruqaa text-xl font-bold text-ink-900 sm:text-2xl">استمارة تقديم القصيدة</h2>
@@ -1173,7 +1201,7 @@
             <h3 class="font-ruqaa text-xl font-bold text-ink-900">المعلومات الرسمية لمسابقة سوق عكاظ</h3>
             <p>• <strong>الجهة المنظمة:</strong> قسم اللغة العربية وآدابها، كلية اللغات والآداب، جامعة دار الهدى الإسلامية بتشماد.</p>
             <p>• <strong>الفئة العمرية:</strong> من 15 إلى 25 سنة لطلبة الكليات الإسلامية.</p>
-            <p>• <strong>المرحلة الأولى (مجانية):</strong> إرسال 10 سطور حول موضوع «على أنقاض العدالة» قبل 30 نوفمبر 2026.</p>
+            <p>• <strong>المرحلة الأولى (مجانية):</strong> إرسال 10 سطور حول موضوع «على أنقاض العدالة» قبل 30 نوفمبر 2026. <span class="font-bold text-oasis-crimson">(مغلق الآن)</span></p>
             <p>• <strong>إعلان الـ 30 متأهلاً:</strong> 5 ديسمبر 2026 — وتُدفع رسوم 50 روبية للمتأهلين فقط عبر تبويب «التأهل والدفع».</p>
             <p>• <strong>الجولة النهائية:</strong> 20 ديسمبر 2026 في حرم جامعة دار الهدى الإسلامية بتشماد.</p>
             <p>• <strong>الجوائز:</strong> ₹7001 (عيدروس مسليار) • ₹5001 (زين العلماء) • ₹3001 (بافوتي الحاج).</p>
@@ -1620,7 +1648,10 @@
     }
 
     const WHATSAPP_GROUP_LINK = 'https://chat.whatsapp.com/EbAdZFozsCZAbiHVEf8MSp?s=cl&p=a&iam=2';
+    const REGISTRATION_CLOSED = true;
     const REG_LOCK_KEY = 'souq_ukaz_submitted_lock_v1';
+    const registrationClosedCard = document.getElementById('registrationClosedCard');
+    const closedGoToStatusBtn = document.getElementById('closedGoToStatusBtn');
     let isSubmittingReg = false;
 
     function getSubmittedLock() {
@@ -1647,8 +1678,20 @@
       submitRegBtn.disabled = true;
       submitRegBtn.textContent = 'تم التسجيل وقفل الاستمارة';
       form.classList.add('hidden');
+      if (registrationClosedCard) registrationClosedCard.classList.add('hidden');
       confirmationCard.classList.remove('hidden');
       if (toastMsg) showToast(toastMsg);
+    }
+
+    if (closedGoToStatusBtn) {
+      closedGoToStatusBtn.addEventListener('click', () => switchTab('status'));
+    }
+
+    if (REGISTRATION_CLOSED) {
+      submitRegBtn.disabled = true;
+      submitRegBtn.textContent = 'التسجيل مغلق';
+      form.classList.add('hidden');
+      if (registrationClosedCard) registrationClosedCard.classList.remove('hidden');
     }
 
     const existingDeviceLock = getSubmittedLock();
@@ -1658,6 +1701,10 @@
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (REGISTRATION_CLOSED) {
+        showToast('عذراً، تم إغلاق باب التسجيل في المسابقة');
+        return;
+      }
       if (isSubmittingReg || getSubmittedLock()) {
         const locked = getSubmittedLock();
         if (locked) showLockedConfirmation(locked, 'تم تسجيلك مسبقاً وقفل الاستمارة');
@@ -2449,7 +2496,7 @@
     let customTopics = [];
     let chatbotSettings = {
       enabled: true,
-      officialContext: 'Souq Ukaz Impromptu Arabic Poetry Competition, Dept. of Arabic Language & Literature, Darul Huda Islamic University, Chemmad. Age: 15-25. Stage 1: Submit 10 lines on "على أنقاض العدالة" by Nov 30, 2026 (free). Top 30 finalists announced Dec 5, 2026. Fee ₹50 only for selected 30 finalists. Final round: Dec 20, 2026 at Darul Huda Campus. Prizes: ₹7001, ₹5001, ₹3001. Contacts: 8590409367, 90725 84470, arabicdept@dhiu.in.'
+      officialContext: 'Souq Ukaz Impromptu Arabic Poetry Competition, Dept. of Arabic Language & Literature, Darul Huda Islamic University, Chemmad. Age: 15-25. Stage 1: Submit 10 lines on "على أنقاض العدالة" by Nov 30, 2026 (free) — REGISTRATION IS NOW CLOSED. Top 30 finalists announced Dec 5, 2026. Fee ₹50 only for selected 30 finalists. Final round: Dec 20, 2026 at Darul Huda Campus. Prizes: ₹7001, ₹5001, ₹3001. Contacts: 8590409367, 90725 84470, arabicdept@dhiu.in.'
     };
 
     // Educational Lessons (Arabic, English, Malayalam)
