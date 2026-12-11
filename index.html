@@ -8,7 +8,7 @@
   <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600;700&family=Reem+Kufi:wght@400;600;700&family=Scheherazade+New:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
@@ -1089,6 +1089,30 @@
                       <option value="dark">مخطوطة داكنة وذهبي</option>
                       <option value="vellum">رقّ عتيق مضيء</option>
                       <option value="emerald">زمردي ملكي وذهبي</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="mb-1 block text-xs font-bold text-ink-800">خط العناوين والأسماء</label>
+                    <select id="posterHeadingFontSelect" class="input-manuscript w-full rounded-xl px-3 py-2 text-xs font-bold">
+                      <option value="Aref Ruqaa">خط الرقعة (Aref Ruqaa)</option>
+                      <option value="Amiri">الخط الأميري (Amiri)</option>
+                      <option value="Reem Kufi">الخط الكوفي (Reem Kufi)</option>
+                      <option value="Cairo">خط القاهرة (Cairo)</option>
+                      <option value="Tajawal">خط تجوال (Tajawal)</option>
+                      <option value="Noto Naskh Arabic">خط النسخ (Noto Naskh)</option>
+                      <option value="Scheherazade New">خط شهرزاد (Scheherazade)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="mb-1 block text-xs font-bold text-ink-800">خط النصوص الفرعية والكلية</label>
+                    <select id="posterBodyFontSelect" class="input-manuscript w-full rounded-xl px-3 py-2 text-xs font-bold">
+                      <option value="Cairo">خط القاهرة (Cairo)</option>
+                      <option value="Tajawal">خط تجوال (Tajawal)</option>
+                      <option value="Amiri">الخط الأميري (Amiri)</option>
+                      <option value="Noto Naskh Arabic">خط النسخ (Noto Naskh)</option>
+                      <option value="Scheherazade New">خط شهرزاد (Scheherazade)</option>
+                      <option value="Reem Kufi">الخط الكوفي (Reem Kufi)</option>
+                      <option value="Aref Ruqaa">خط الرقعة (Aref Ruqaa)</option>
                     </select>
                   </div>
                 </div>
@@ -3600,6 +3624,8 @@
     const posterClearSelBtn = document.getElementById('posterClearSelBtn');
     const posterAspectSelect = document.getElementById('posterAspectSelect');
     const posterThemeSelect = document.getElementById('posterThemeSelect');
+    const posterHeadingFontSelect = document.getElementById('posterHeadingFontSelect');
+    const posterBodyFontSelect = document.getElementById('posterBodyFontSelect');
     const posterTitleInput = document.getElementById('posterTitleInput');
     const posterSubtitleInput = document.getElementById('posterSubtitleInput');
     const posterFooterInput = document.getElementById('posterFooterInput');
@@ -3844,7 +3870,17 @@
 
     async function renderPosterCanvas() {
       if (!posterCanvas) return;
-      try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
+      const headingFont = posterHeadingFontSelect ? posterHeadingFontSelect.value : 'Aref Ruqaa';
+      const bodyFont = posterBodyFontSelect ? posterBodyFontSelect.value : 'Cairo';
+      try {
+        if (document.fonts) {
+          await Promise.all([
+            document.fonts.load(`bold 58px "${headingFont}"`),
+            document.fonts.load(`600 28px "${bodyFont}"`),
+            document.fonts.ready
+          ]);
+        }
+      } catch (e) {}
 
       const aspect = posterAspectSelect ? posterAspectSelect.value : 'portrait';
       const W = 1080;
@@ -3949,7 +3985,7 @@
 
       const titleText = (posterTitleInput ? posterTitleInput.value : '').trim() || 'مسابقة سوق عكاظ';
       ctx.fillStyle = th.title;
-      ctx.font = 'bold 58px "Aref Ruqaa", "Amiri", serif';
+      ctx.font = `bold 58px "${headingFont}", "Amiri", serif`;
       const titleLines = wrapCanvasText(ctx, titleText, W - 160);
       for (const ln of titleLines) {
         ctx.fillText(ln, W / 2, topY);
@@ -3960,7 +3996,7 @@
       if (subtitleText) {
         topY += 6;
         ctx.fillStyle = th.muted;
-        ctx.font = 'bold 28px "Cairo", sans-serif';
+        ctx.font = `bold 28px "${bodyFont}", sans-serif`;
         const subLines = wrapCanvasText(ctx, subtitleText, W - 180);
         for (const ln of subLines) {
           ctx.fillText(ln, W / 2, topY);
@@ -4004,13 +4040,13 @@
 
         let cy = cardY + cardH * 0.28;
         ctx.fillStyle = th.title;
-        ctx.font = 'bold 64px "Aref Ruqaa", "Cairo", sans-serif';
+        ctx.font = `bold 64px "${headingFont}", "Cairo", sans-serif`;
         ctx.fillText(c.name || '', W / 2, cy);
         cy += 95;
 
         if (showCollege && c.college) {
           ctx.fillStyle = th.text;
-          ctx.font = '600 34px "Cairo", sans-serif';
+          ctx.font = `600 34px "${bodyFont}", sans-serif`;
           const colLines = wrapCanvasText(ctx, c.college, cardW - 80);
           for (const cl of colLines.slice(0, 2)) {
             ctx.fillText(cl, W / 2, cy);
@@ -4056,13 +4092,13 @@
 
           const cx = x + cellW / 2;
           ctx.fillStyle = th.text;
-          ctx.font = `bold ${nameSize}px "Cairo", sans-serif`;
+          ctx.font = `bold ${nameSize}px "${headingFont}", "Cairo", sans-serif`;
           const nameY = showCollege ? y + cellH * 0.20 : y + cellH * 0.34;
           ctx.fillText((c.name || '').slice(0, 28), cx, nameY);
 
           if (showCollege) {
             ctx.fillStyle = th.muted;
-            ctx.font = `600 ${subSize}px "Cairo", sans-serif`;
+            ctx.font = `600 ${subSize}px "${bodyFont}", sans-serif`;
             const subStr = showCode && c.regCode ? `${c.college || ''} • ${c.regCode}` : (c.college || '');
             ctx.fillText(subStr.slice(0, 36), cx, y + cellH * 0.56);
           } else if (showCode && c.regCode) {
@@ -4073,7 +4109,7 @@
         });
       } else {
         ctx.fillStyle = th.muted;
-        ctx.font = '600 30px "Cairo", sans-serif';
+        ctx.font = `600 30px "${bodyFont}", sans-serif`;
         ctx.fillText('اختر مشاركاً أو أكثر من القائمة لعرضهم هنا', W / 2, topY + availH * 0.42);
       }
 
@@ -4084,12 +4120,12 @@
       const footerText = (posterFooterInput ? posterFooterInput.value : '').trim();
       if (footerText) {
         ctx.fillStyle = th.muted;
-        ctx.font = 'bold 24px "Cairo", sans-serif';
+        ctx.font = `bold 24px "${bodyFont}", sans-serif`;
         ctx.fillText(footerText, W / 2, H - 82);
       }
     }
 
-    [posterAspectSelect, posterThemeSelect, posterTitleInput, posterSubtitleInput, posterFooterInput, posterShowCollegeToggle, posterShowCodeToggle, posterLogoPosSelect].forEach(el => {
+    [posterAspectSelect, posterThemeSelect, posterHeadingFontSelect, posterBodyFontSelect, posterTitleInput, posterSubtitleInput, posterFooterInput, posterShowCollegeToggle, posterShowCodeToggle, posterLogoPosSelect].forEach(el => {
       if (el) el.addEventListener('input', renderPosterCanvas);
       if (el) el.addEventListener('change', renderPosterCanvas);
     });
