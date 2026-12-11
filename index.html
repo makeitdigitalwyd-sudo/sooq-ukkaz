@@ -808,6 +808,9 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
+            <button id="toggleManualAddBtn" type="button" class="rounded-xl bg-lapis-700 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm hover:brightness-110">
+              + إضافة مشارك يدوياً (واتساب)
+            </button>
             <button id="copyGroupLinkAdminBtn" type="button" class="rounded-xl border border-oasis-green/45 bg-oasis-green/10 px-3 py-1.5 text-xs font-bold text-oasis-green hover:bg-oasis-green hover:text-white">
               نسخ رابط مجموعة الواتساب
             </button>
@@ -843,6 +846,76 @@
             <p class="text-xs font-semibold text-ink-700/75">الرسوم المؤكدة</p>
             <p id="kpiRevenue" class="mt-1 text-2xl font-extrabold text-oasis-green" dir="ltr">₹ 0</p>
           </div>
+        </div>
+
+        <!-- Manual Candidate Entry (WhatsApp / Late Entries - Always Active) -->
+        <div id="manualAddCandidateCard" class="hidden manuscript-card rounded-2xl p-5 sm:p-6 space-y-4 border-2 border-lapis-700/35">
+          <div class="flex items-center justify-between gap-3 border-b border-gold-400/30 pb-3">
+            <div>
+              <h3 class="text-base font-extrabold text-ink-900">إضافة مشارك يدوياً (مشاركات الواتساب أو الحالات الخاصة)</h3>
+              <p class="text-xs text-ink-700/75 mt-0.5">متاح دائماً حتى بعد إغلاق التسجيل العام في المرحلة الأولى — يمكنك إضافة الاسم والكلية وإرفاق القصيدة نصاً أو صورة.</p>
+            </div>
+            <button id="closeManualAddBtn" type="button" class="rounded-lg border border-vellum-300 bg-white px-2.5 py-1 text-xs font-bold text-ink-700 hover:bg-vellum-100">إغلاق ×</button>
+          </div>
+
+          <form id="manualAddCandidateForm" class="space-y-4" novalidate>
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <div>
+                <label for="manualName" class="block text-xs font-bold text-ink-900 mb-1">اسم المشارك الكامل <span class="text-oasis-crimson">*</span></label>
+                <input id="manualName" type="text" placeholder="الاسم الكامل" class="input-manuscript w-full rounded-xl px-3.5 py-2 text-sm" required />
+              </div>
+              <div>
+                <label for="manualCollege" class="block text-xs font-bold text-ink-900 mb-1">الكلية / المؤسسة <span class="text-oasis-crimson">*</span></label>
+                <input id="manualCollege" type="text" placeholder="اسم الكلية أو المعهد" class="input-manuscript w-full rounded-xl px-3.5 py-2 text-sm" required />
+              </div>
+              <div>
+                <label for="manualPhone" class="block text-xs font-bold text-ink-900 mb-1">رقم الواتساب (اختياري)</label>
+                <input id="manualPhone" type="tel" dir="ltr" placeholder="9876543210" class="input-manuscript w-full rounded-xl px-3.5 py-2 text-sm text-left" />
+              </div>
+              <div>
+                <label for="manualStage" class="block text-xs font-bold text-ink-900 mb-1">تصنيف المشاركة</label>
+                <select id="manualStage" class="input-manuscript w-full rounded-xl px-3 py-2 text-xs font-bold">
+                  <option value="round2_submitted">مشاركة الجولة الثانية (للمراجعة)</option>
+                  <option value="round2_selected">متأهل مباشرة للنهائي (الـ 20)</option>
+                  <option value="round1_selected">متأهل من الجولة الأولى (بانتظار قصيدة 2)</option>
+                  <option value="round1_review">مشاركة الجولة الأولى (للمراجعة)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+              <div>
+                <label for="manualPoemText" class="block text-xs font-bold text-ink-900 mb-1">نص القصيدة (أو أرفق صورة القصيدة)</label>
+                <textarea id="manualPoemText" rows="5" placeholder="اكتب أو الصق أبيات القصيدة هنا..." class="input-manuscript w-full rounded-xl px-3.5 py-2.5 text-sm font-amiri leading-loose"></textarea>
+              </div>
+              <div class="space-y-2">
+                <label class="block text-xs font-bold text-ink-900">إرفاق صورة القصيدة (اختياري إذا كُتب النص)</label>
+                <label for="manualPoemFileInput" class="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-gold-400/55 bg-vellum-50/70 p-4 text-center transition hover:bg-vellum-100 min-h-[126px]">
+                  <div id="manualPoemPrompt" class="space-y-1">
+                    <p class="text-xs font-bold text-ink-900">اضغط لاختيار صورة القصيدة (JPG / PNG)</p>
+                    <p class="text-[11px] text-ink-700/70">يُقبل نص القصيدة أو صورتها أو كلاهما معاً</p>
+                  </div>
+                  <div id="manualPoemPreviewWrap" class="hidden w-full space-y-2">
+                    <img id="manualPoemPreviewImg" alt="معاينة قصيدة المشارك" class="mx-auto max-h-28 rounded-lg border border-gold-400/40 object-contain" />
+                    <div class="flex items-center justify-center gap-2">
+                      <span id="manualPoemFileName" class="text-[11px] font-semibold text-ink-700 truncate max-w-[180px]"></span>
+                      <button id="manualRemovePoemBtn" type="button" class="rounded-lg border border-oasis-crimson/40 bg-white px-2 py-0.5 text-[11px] font-bold text-oasis-crimson hover:bg-oasis-crimson hover:text-white">إزالة</button>
+                    </div>
+                  </div>
+                </label>
+                <input id="manualPoemFileInput" type="file" accept="image/*" class="hidden" />
+              </div>
+            </div>
+
+            <p id="manualAddError" class="hidden rounded-xl border border-oasis-crimson/35 bg-oasis-crimson/10 px-3 py-2 text-xs font-bold text-oasis-crimson"></p>
+
+            <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+              <button id="manualResetBtn" type="button" class="rounded-xl border border-vellum-300 bg-white px-4 py-2 text-xs font-bold text-ink-700 hover:bg-vellum-100">مسح الحقول</button>
+              <button id="manualSubmitBtn" type="submit" class="rounded-xl bg-ink-900 px-5 py-2 text-xs font-bold text-gold-300 shadow-sm hover:bg-ink-800">
+                حفظ وإضافة المشارك ✓
+              </button>
+            </div>
+          </form>
         </div>
 
         <div class="manuscript-card rounded-2xl p-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
@@ -2466,6 +2539,14 @@
           `السلام عليكم ${item.name}،\nشكراً لتسجيلك في مسابقة *سوق عكاظ* بجامعة دار الهدى الإسلامية.\nرقم طلبك: ${item.regCode}\nيرجى الانضمام إلى مجموعة واتساب المشاركين الرسمية عبر الرابط التالي:\n${WHATSAPP_GROUP_LINK}`
         );
 
+        const manualBadge = item.source === 'whatsapp_manual'
+          ? '<span class="rounded-md border border-oasis-green/35 bg-oasis-green/10 px-2 py-0.5 text-[11px] font-bold text-oasis-green">إدخال يدوي</span>'
+          : '';
+        const metaParts = [];
+        if (item.age) metaParts.push(`العمر: <strong>${escapeHtml(item.age)}</strong>`);
+        metaParts.push(`الكلية: <strong>${escapeHtml(item.college)}</strong>`);
+        if (item.phone) metaParts.push(`واتساب: <span class="font-mono" dir="ltr">${escapeHtml(item.phone)}</span>`);
+
         return `
           <div class="manuscript-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
             <div class="space-y-1">
@@ -2474,10 +2555,11 @@
                 ${roundBadge}
                 ${selBadge}
                 ${payBadge}
+                ${manualBadge}
                 <span class="font-mono text-xs font-semibold text-ink-700" dir="ltr">${escapeHtml(item.regCode)}</span>
               </div>
               <p class="text-xs text-ink-800/80">
-                العمر: <strong>${escapeHtml(item.age)}</strong> • الكلية: <strong>${escapeHtml(item.college)}</strong> • واتساب: <span class="font-mono" dir="ltr">${escapeHtml(item.phone)}</span>
+                ${metaParts.join(' • ')}
               </p>
               <p class="text-[11px] text-ink-700/60">${escapeHtml(item.submittedAt)}</p>
             </div>
@@ -2591,6 +2673,173 @@
     const copyGroupLinkAdminBtn = document.getElementById('copyGroupLinkAdminBtn');
     if (copyGroupLinkAdminBtn) {
       copyGroupLinkAdminBtn.addEventListener('click', () => copyText(WHATSAPP_GROUP_LINK, 'رابط مجموعة الواتساب'));
+    }
+
+    // Manual Candidate Entry (WhatsApp / Late Entries)
+    const toggleManualAddBtn = document.getElementById('toggleManualAddBtn');
+    const closeManualAddBtn = document.getElementById('closeManualAddBtn');
+    const manualAddCandidateCard = document.getElementById('manualAddCandidateCard');
+    const manualAddCandidateForm = document.getElementById('manualAddCandidateForm');
+    const manualNameInput = document.getElementById('manualName');
+    const manualCollegeInput = document.getElementById('manualCollege');
+    const manualPhoneInput = document.getElementById('manualPhone');
+    const manualStageSelect = document.getElementById('manualStage');
+    const manualPoemTextInput = document.getElementById('manualPoemText');
+    const manualPoemFileInput = document.getElementById('manualPoemFileInput');
+    const manualPoemPrompt = document.getElementById('manualPoemPrompt');
+    const manualPoemPreviewWrap = document.getElementById('manualPoemPreviewWrap');
+    const manualPoemPreviewImg = document.getElementById('manualPoemPreviewImg');
+    const manualPoemFileName = document.getElementById('manualPoemFileName');
+    const manualRemovePoemBtn = document.getElementById('manualRemovePoemBtn');
+    const manualResetBtn = document.getElementById('manualResetBtn');
+    const manualSubmitBtn = document.getElementById('manualSubmitBtn');
+    const manualAddError = document.getElementById('manualAddError');
+    let manualPoemImageDataUrl = null;
+
+    function resetManualCandidateForm() {
+      if (manualAddCandidateForm) manualAddCandidateForm.reset();
+      manualPoemImageDataUrl = null;
+      if (manualPoemFileInput) manualPoemFileInput.value = '';
+      if (manualPoemPreviewImg) manualPoemPreviewImg.src = '';
+      if (manualPoemPreviewWrap) manualPoemPreviewWrap.classList.add('hidden');
+      if (manualPoemPrompt) manualPoemPrompt.classList.remove('hidden');
+      if (manualAddError) manualAddError.classList.add('hidden');
+    }
+
+    if (toggleManualAddBtn && manualAddCandidateCard) {
+      toggleManualAddBtn.addEventListener('click', () => {
+        manualAddCandidateCard.classList.toggle('hidden');
+        if (!manualAddCandidateCard.classList.contains('hidden') && manualNameInput) {
+          manualNameInput.focus();
+        }
+      });
+    }
+    if (closeManualAddBtn && manualAddCandidateCard) {
+      closeManualAddBtn.addEventListener('click', () => {
+        manualAddCandidateCard.classList.add('hidden');
+      });
+    }
+    if (manualResetBtn) {
+      manualResetBtn.addEventListener('click', resetManualCandidateForm);
+    }
+
+    if (manualPoemFileInput) {
+      manualPoemFileInput.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          manualPoemImageDataUrl = await compressImage(file);
+          manualPoemPreviewImg.src = manualPoemImageDataUrl;
+          manualPoemFileName.textContent = file.name;
+          manualPoemPrompt.classList.add('hidden');
+          manualPoemPreviewWrap.classList.remove('hidden');
+          manualAddError.classList.add('hidden');
+        } catch (err) {
+          showToast('تعذر قراءة صورة القصيدة');
+        }
+      });
+    }
+
+    if (manualRemovePoemBtn) {
+      manualRemovePoemBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        manualPoemImageDataUrl = null;
+        manualPoemFileInput.value = '';
+        manualPoemPreviewImg.src = '';
+        manualPoemPreviewWrap.classList.add('hidden');
+        manualPoemPrompt.classList.remove('hidden');
+      });
+    }
+
+    function generateUniqueRegCode() {
+      const existing = new Set(allRegistrations.map(r => String(r.regCode || '').toUpperCase()));
+      for (let i = 0; i < 30; i++) {
+        const code = 'UKZ-' + Math.floor(1000 + Math.random() * 9000);
+        if (!existing.has(code)) return code;
+      }
+      return 'UKZ-' + String(Date.now()).slice(-5);
+    }
+
+    if (manualAddCandidateForm) {
+      manualAddCandidateForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        manualAddError.classList.add('hidden');
+
+        const nameVal = (manualNameInput.value || '').trim();
+        const collegeVal = (manualCollegeInput.value || '').trim();
+        const phoneVal = (manualPhoneInput.value || '').trim();
+        const stageVal = manualStageSelect.value || 'round2_submitted';
+        const poemVal = (manualPoemTextInput.value || '').trim();
+
+        if (!nameVal) {
+          manualAddError.textContent = 'يرجى إدخال اسم المشارك الكامل.';
+          manualAddError.classList.remove('hidden');
+          return;
+        }
+        if (!collegeVal) {
+          manualAddError.textContent = 'يرجى إدخال اسم الكلية أو المؤسسة.';
+          manualAddError.classList.remove('hidden');
+          return;
+        }
+        if (!poemVal && !manualPoemImageDataUrl) {
+          manualAddError.textContent = 'يرجى كتابة نص القصيدة أو إرفاق صورتها.';
+          manualAddError.classList.remove('hidden');
+          return;
+        }
+
+        const nowStr = new Date().toLocaleString('ar-IN');
+        const nowMs = Date.now();
+        const regCode = generateUniqueRegCode();
+        const isR2Stage = stageVal === 'round2_submitted' || stageVal === 'round2_selected';
+
+        const record = {
+          regCode,
+          name: nameVal,
+          college: collegeVal,
+          phone: phoneVal,
+          age: '',
+          source: 'whatsapp_manual',
+          submittedAt: nowStr,
+          createdAtMs: nowMs,
+          paymentStatus: 'not_required',
+          selectionStatus: stageVal === 'round1_review' ? 'under_review' : 'selected',
+          poemText: isR2Stage ? '' : poemVal,
+          poemImageDataUrl: isR2Stage ? '' : (manualPoemImageDataUrl || ''),
+          round2Submitted: isR2Stage,
+          round2PoemText: isR2Stage ? poemVal : '',
+          round2PoemImageDataUrl: isR2Stage ? (manualPoemImageDataUrl || '') : '',
+          round2SelectionStatus: stageVal === 'round2_selected' ? 'selected' : (isR2Stage ? 'under_review' : ''),
+          round2PaymentStatus: stageVal === 'round2_selected' ? 'awaiting_payment' : 'not_required',
+          round2Fee: 100,
+          round2SubmittedAt: isR2Stage ? nowStr : '',
+          round2SubmittedAtMs: isR2Stage ? nowMs : 0
+        };
+
+        manualSubmitBtn.disabled = true;
+        manualSubmitBtn.textContent = 'جارٍ الحفظ...';
+
+        try {
+          if (isFirebaseConfigured && db) {
+            await addDoc(collection(db, 'registrations'), record);
+          } else {
+            const localRec = { id: 'manual_' + nowMs, ...record };
+            saveLocalRegistration(localRec);
+            allRegistrations.unshift(localRec);
+            renderDashboard();
+          }
+          resetManualCandidateForm();
+          manualAddCandidateCard.classList.add('hidden');
+          showToast(`تمت إضافة ${nameVal} بنجاح (${regCode})`);
+        } catch (err) {
+          console.error(err);
+          manualAddError.textContent = 'تعذر حفظ المشارك. يرجى المحاولة مرة أخرى.';
+          manualAddError.classList.remove('hidden');
+        } finally {
+          manualSubmitBtn.disabled = false;
+          manualSubmitBtn.textContent = 'حفظ وإضافة المشارك ✓';
+        }
+      });
     }
 
     const exportPdfBtn = document.getElementById('exportPdfBtn');
