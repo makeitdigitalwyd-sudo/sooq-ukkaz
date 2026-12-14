@@ -336,7 +336,7 @@
               <div class="mt-4 rounded-2xl border border-gold-400/55 bg-vellum-50/90 p-4 text-right shadow-sm space-y-1.5 text-xs sm:text-sm text-ink-900">
                 <p>• <strong>الموضوع:</strong> « <strong class="text-ink-950">وَسطَ زِحَامِ الآلَاتِ</strong> »</p>
                 <p>• <strong>المطلوب:</strong> كتابة عشرة أبيات شعرية على البحر <strong>الوافر</strong>.</p>
-                <p>• <strong>آخر موعد للتقديم:</strong> <strong>14 ديسمبر 2026م، الساعة 8:00 مساءً (تم تمديد الوقت).</strong></p>
+                <p>• <strong>حالة التقديم:</strong> <strong class="text-oasis-green">التقديم مفتوح حالياً حتى إشعار آخر.</strong></p>
                 <p>• <strong>رسوم التقديم:</strong> <strong class="text-oasis-green">التقديم مجاني</strong></p>
                 <p>• <strong>أهلية المشاركة:</strong> مقتصر على <strong>المتأهلين من الجولة الأولى فقط</strong> عبر رقم الطلب (المعرّف) — لا يُسمح بتسجيل مشاركين جدد.</p>
                 <p class="pt-1 border-t border-gold-400/25 text-ink-800">سيتم اختيار <strong>16 مشاركًا</strong> للتأهل إلى الجولة النهائية الكبرى يوم <strong>20 ديسمبر 2026م</strong> في <strong>الحرم الجامعي (دار الحكمة)</strong> (وتُطلب رسوم <strong>100 روبية</strong> من المتأهلين الستة عشر فقط في الجولة الثالثة والأخيرة).</p>
@@ -369,7 +369,7 @@
             </div>
 
             <!-- Minimal Animated Registration Countdown -->
-            <div id="registrationCountdownCard" class="mt-6 max-w-md mx-auto">
+            <div id="registrationCountdownCard" class="hidden mt-6 max-w-md mx-auto">
               <div id="countdownGrid" class="grid grid-cols-3 gap-2.5 sm:gap-4" dir="ltr">
                 <div class="cd-card rounded-2xl border border-gold-400/40 bg-ink-900 px-2 py-3.5 sm:py-4 text-center shadow-lg">
                   <div class="cd-spotlight"></div>
@@ -437,7 +437,7 @@
         <div id="rulesPanel" class="hidden manuscript-card rounded-2xl p-5 text-xs sm:text-sm text-ink-900/85 space-y-2.5 leading-relaxed">
           <p>• تعقد المسابقة لطلبة الكليات الإسلامية من الهند وخارجها.</p>
           <p>• يجب أن يكون عمر المشارك بين <strong>15 و 25 سنة</strong>.</p>
-          <p>• <strong>الجولة الثانية (للمتأهلين من الجولة الأولى فقط — التقديم مجاني):</strong> يدخل المتأهل برقم الطلب (المعرّف) لإرسال عشرة أبيات شعرية على <strong>البحر الوافر</strong> حول موضوع <strong>«وَسطَ زِحَامِ الآلَاتِ»</strong> قبل <strong>14 ديسمبر 2026م، الساعة 8:00 مساءً</strong> (لا يُسمح بدخول مشاركين جدد).</p>
+          <p>• <strong>الجولة الثانية (للمتأهلين من الجولة الأولى فقط — التقديم مجاني):</strong> يدخل المتأهل برقم الطلب (المعرّف) لإرسال عشرة أبيات شعرية على <strong>البحر الوافر</strong> حول موضوع <strong>«وَسطَ زِحَامِ الآلَاتِ»</strong> (التقديم مفتوح حالياً — لا يُسمح بدخول مشاركين جدد).</p>
           <p>• سيتم إعلان نتائج الجولة الثانية <strong>10:00 مساء غدًا</strong>، وسيتم اختيار <strong>16 مشاركًا</strong> للتأهل إلى <strong>الجولة النهائية الكبرى</strong> (لا 20 مشاركًا كما أُعلن سابقًا) يوم <strong>20 ديسمبر 2026م</strong> في <strong>الحرم الجامعي (دار الحكمة)</strong> بجامعة دار الهدى الإسلامية بتشماد.</p>
           <p>• <strong>الجولة الثالثة والأخيرة (النهائية):</strong> بعد اختيار المتأهلين الـ 16، سيُطلب من جميع المتأهلين الستة عشر دفع رسوم قدرها <strong>100 روبية (₹100)</strong> لتأكيد مقعدهم في النهائي.</p>
         </div>
@@ -624,7 +624,7 @@
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <span id="round2MiniCountdown" class="rounded-full border border-gold-400/50 bg-ink-900 px-3 py-1 font-mono text-xs font-bold text-gold-300 tabular-nums" dir="ltr">--:--:--</span>
+            <span id="round2MiniCountdown" class="hidden rounded-full border border-gold-400/50 bg-ink-900 px-3 py-1 font-mono text-xs font-bold text-gold-300 tabular-nums" dir="ltr">--:--:--</span>
             <span class="rounded-full border border-oasis-green/40 bg-oasis-green/10 px-3.5 py-1 text-xs font-bold text-oasis-green">
               التقديم مجاني • بالمعرّف فقط
             </span>
@@ -646,7 +646,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gold-400/30 pb-4">
           <div>
             <h2 class="font-ruqaa text-xl font-bold text-ink-900 sm:text-2xl">إضافة قصيدة الجولة الثانية</h2>
-            <p class="mt-0.5 text-xs text-ink-700/80 sm:text-sm">الموضوع: «وَسطَ زِحَامِ الآلَاتِ» • عشرة أبيات على البحر الوافر • آخر موعد: 14 ديسمبر 2026م، 8:00 مساءً.</p>
+            <p class="mt-0.5 text-xs text-ink-700/80 sm:text-sm">الموضوع: «وَسطَ زِحَامِ الآلَاتِ» • عشرة أبيات على البحر الوافر • التقديم مفتوح حالياً.</p>
           </div>
           <span class="rounded-full border border-oasis-green/40 bg-oasis-green/10 px-3.5 py-1 text-xs font-bold text-oasis-green">
             التقديم مجاني • لا توجد رسوم
@@ -1576,7 +1576,7 @@
             <h3 class="font-ruqaa text-xl font-bold text-ink-900">المعلومات الرسمية لمسابقة سوق عكاظ</h3>
             <p>• <strong>الجهة المنظمة:</strong> قسم اللغة العربية وآدابها، كلية اللغات والآداب، جامعة دار الهدى الإسلامية بتشماد.</p>
             <p>• <strong>الفئة العمرية:</strong> من 15 إلى 25 سنة لطلبة الكليات الإسلامية.</p>
-            <p>• <strong>الجولة الثانية (التقديم مجاني):</strong> كتابة 10 أبيات شعرية على البحر الوافر حول موضوع «وَسطَ زِحَامِ الآلَاتِ» قبل 14 ديسمبر 2026م، الساعة 8:00 مساءً.</p>
+            <p>• <strong>الجولة الثانية (التقديم مجاني):</strong> كتابة 10 أبيات شعرية على البحر الوافر حول موضوع «وَسطَ زِحَامِ الآلَاتِ» (التقديم مفتوح حالياً).</p>
             <p>• <strong>إعلان النتائج والتأهل للنهائي:</strong> سيتم إعلان نتائج الجولة الثانية 10:00 مساء غدًا، وسيتم اختيار 16 مشاركًا (لا 20 مشاركًا كما أُعلن سابقًا) للتأهل إلى الجولة النهائية الكبرى يوم 20 ديسمبر 2026م في الحرم الجامعي (دار الحكمة) بجامعة دار الهدى الإسلامية بتشماد.</p>
             <p>• <strong>الجولة الثالثة والأخيرة (النهائية):</strong> بعد اختيار المتأهلين الـ 16، سيُطلب من جميع المتأهلين الستة عشر دفع رسوم قدرها 100 روبية (₹100).</p>
             <p>• <strong>الجوائز:</strong> ₹7001 (عيدروس مسليار) • ₹5001 (زين العلماء) • ₹3001 (بافوتي الحاج).</p>
@@ -2298,7 +2298,7 @@
             <h3 class="font-ruqaa text-2xl font-bold text-ink-900">${escapeHtml(item.name)}</h3>
             <p class="text-xs text-ink-700">${escapeHtml(item.college)} • <span class="font-mono" dir="ltr">${escapeHtml(item.regCode)}</span></p>
             <p class="text-sm text-ink-900/80 max-w-lg mx-auto leading-relaxed">
-              أنت مؤهل لتقديم قصيدة الجولة الثانية مجاناً (10 أبيات على البحر الوافر في موضوع «وَسطَ زِحَامِ الآلَاتِ») قبل <strong>14 ديسمبر 2026م، الساعة 8:00 مساءً</strong>.
+              أنت مؤهل لتقديم قصيدة الجولة الثانية مجاناً (10 أبيات على البحر الوافر في موضوع «وَسطَ زِحَامِ الآلَاتِ») — <strong>التقديم مفتوح حالياً</strong>.
             </p>
             <button id="goSubmitRound2Btn" type="button" class="rounded-xl bg-ink-900 px-6 py-3 text-sm font-bold text-gold-300 hover:bg-ink-800">
               تقديم قصيدة الجولة الثانية الآن
@@ -3173,7 +3173,7 @@
     let customTopics = [];
     let chatbotSettings = {
       enabled: true,
-      officialContext: 'Souq Ukaz Impromptu Arabic Poetry Competition (Round 2 / الجولة الثانية), Dept. of Arabic Language & Literature, Darul Huda Islamic University, Chemmad. Round 2 is ONLY for participants selected from Round 1 using their Registration ID (no freshers or new entries allowed). Round 2 Topic: "وَسطَ زِحَامِ الآلَاتِ" (Wasata Ziham al-Alat). Requirement: Write 10 verses in Bahr al-Wafir (البحر الوافر). Deadline: Dec 14, 2026 at 8:00 PM (extended). Entry is FREE (no payment in Round 2). Round 2 results will be announced tomorrow at 10:00 PM. 16 participants (not 20 as previously announced) will be selected to qualify for the Grand Final on Dec 20, 2026 at the University Campus (Darul Hikma / دار الحكمة). In the 3rd and final round, all 16 selected finalists will be asked to pay ₹100. Prizes: ₹7001, ₹5001, ₹3001. Contacts: 8590409367, 90725 84470, arabicdept@dhiu.in.'
+      officialContext: 'Souq Ukaz Impromptu Arabic Poetry Competition (Round 2 / الجولة الثانية), Dept. of Arabic Language & Literature, Darul Huda Islamic University, Chemmad. Round 2 is ONLY for participants selected from Round 1 using their Registration ID (no freshers or new entries allowed). Round 2 Topic: "وَسطَ زِحَامِ الآلَاتِ" (Wasata Ziham al-Alat). Requirement: Write 10 verses in Bahr al-Wafir (البحر الوافر). Submission Status: Open until further notice. Entry is FREE (no payment in Round 2). Round 2 results will be announced tomorrow at 10:00 PM. 16 participants (not 20 as previously announced) will be selected to qualify for the Grand Final on Dec 20, 2026 at the University Campus (Darul Hikma / دار الحكمة). In the 3rd and final round, all 16 selected finalists will be asked to pay ₹100. Prizes: ₹7001, ₹5001, ₹3001. Contacts: 8590409367, 90725 84470, arabicdept@dhiu.in.'
     };
 
     // Educational Lessons (Arabic, English, Malayalam)
@@ -4525,76 +4525,11 @@
   </script>
   <script>
     (function () {
-      // Registration deadline: 14 December 2026, 8:00 PM IST (UTC+05:30)
-      const DEADLINE_MS = new Date('2026-12-14T20:00:00+05:30').getTime();
-
-      const cdHours = document.getElementById('cdHours');
-      const cdMinutes = document.getElementById('cdMinutes');
-      const cdSeconds = document.getElementById('cdSeconds');
+      // Round 2 countdown disabled: submission stays open until manually closed
+      const countdownCard = document.getElementById('registrationCountdownCard');
       const miniCd = document.getElementById('round2MiniCountdown');
-
-      function pad2(n) {
-        return String(Math.max(0, n)).padStart(2, '0');
-      }
-
-      function setAnimatedDigit(el, val) {
-        if (!el) return;
-        if (el.textContent !== val) {
-          el.textContent = val;
-          el.classList.remove('cd-tick');
-          void el.offsetWidth;
-          el.classList.add('cd-tick');
-        }
-      }
-
-      // Louhaat-style subtle hover tilt & radial spotlight on countdown cards
-      document.querySelectorAll('#countdownGrid .cd-card').forEach((card) => {
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = ((e.clientX - rect.left) / rect.width) * 100;
-          const y = ((e.clientY - rect.top) / rect.height) * 100;
-          const rx = ((y - 50) / 50) * -4;
-          const ry = ((x - 50) / 50) * 4;
-          card.style.setProperty('--mx', x.toFixed(1) + '%');
-          card.style.setProperty('--my', y.toFixed(1) + '%');
-          card.style.transform = `perspective(500px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
-        });
-        card.addEventListener('mouseleave', () => {
-          card.style.transform = '';
-        });
-      });
-
-      let countdownInterval = null;
-
-      function updateRegistrationCountdown() {
-        const now = Date.now();
-        const diff = DEADLINE_MS - now;
-
-        if (diff <= 0) {
-          setAnimatedDigit(cdHours, '00');
-          setAnimatedDigit(cdMinutes, '00');
-          setAnimatedDigit(cdSeconds, '00');
-          if (miniCd) miniCd.textContent = '00:00:00';
-          if (countdownInterval) {
-            clearInterval(countdownInterval);
-            countdownInterval = null;
-          }
-          return;
-        }
-
-        const totalSeconds = Math.floor(diff / 1000);
-        const totalHours = Math.floor(totalSeconds / 3600);
-        const minutes = Math.floor((totalSeconds % 3600) / 60);
-        const seconds = totalSeconds % 60;
-
-        setAnimatedDigit(cdHours, pad2(totalHours));
-        setAnimatedDigit(cdMinutes, pad2(minutes));
-        setAnimatedDigit(cdSeconds, pad2(seconds));
-        if (miniCd) miniCd.textContent = `${pad2(totalHours)}:${pad2(minutes)}:${pad2(seconds)}`;
-      }
-
-      updateRegistrationCountdown();
-      countdownInterval = setInterval(updateRegistrationCountdown, 1000);
+      if (countdownCard) countdownCard.classList.add('hidden');
+      if (miniCd) miniCd.classList.add('hidden');
 
       // Direct jump button to Round 2 Poem Filling
       const jumpBtn = document.getElementById('jumpToRound2PoemBtn');
